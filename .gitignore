@@ -1,0 +1,9 @@
+# Секреты — реальные ключи сюда, шаблон с плейсхолдерами — setup-secrets.example.ps1
+setup-secrets.ps1
+
+# Локальные настройки Claude Code (машинно-специфичный allowlist разрешений)
+.claude/settings.local.json
+
+# OS junk
+.DS_Store
+Thumbs.db
