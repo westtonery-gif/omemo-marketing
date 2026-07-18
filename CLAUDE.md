@@ -2,7 +2,7 @@
 
 Рабочее пространство маркетинговой команды бренда **OMEMO Health** (продукт — БАД «Инуловит»). Здесь хранится контекст бренда, SOP-процессы, шаблоны и готовые результаты маркетинговой работы (контент, креативы, аналитика, ресёрч).
 
-Маркетинг-команда устроена как 4 AI-агента под управлением Marketing Orchestrator — см. «Индекс `_sop/`» ниже. Это не единственный проект OMEMO в `F:\Projects\` — см. «Смежные проекты».
+Маркетинг-команда устроена как 4 AI-агента под управлением Marketing Orchestrator — см. «Индекс `_sop/`» ниже. Это не единственный проект OMEMO в `C:\Projects\` — см. «Смежные проекты».
 
 ## Структура проекта
 
@@ -36,11 +36,11 @@
 
 Бриф для AI Creator — по форме [_templates/brief-template.md](_templates/brief-template.md).
 
-Второй реализованный агент — **SMM** ([.claude/agents/smm.md](.claude/agents/smm.md), v1, первая рабочая версия от 2026-07-16), с четырьмя skill-заглушками (логика сбора данных внутри них ещё не реализована):
+Второй реализованный агент — **SMM** ([.claude/agents/smm.md](.claude/agents/smm.md), v1, первая рабочая версия от 2026-07-16). С 2026-07-17 у скилла трендов есть реальные данные (MCP `apify`, требует `APIFY_TOKEN`); остальные три скилла — по-прежнему заглушки:
 
 | Skill | SOP | Статус |
 |---|---|---|
-| [smm-trend-research](.claude/skills/smm-trend-research/SKILL.md) | `_sop/05_smm_trend_research.md` | Заглушка, логика сбора данных не реализована |
+| [smm-trend-research](.claude/skills/smm-trend-research/SKILL.md) | `_sop/05_smm_trend_research.md` | Подключён MCP `apify` (`mcp__apify__*`): тренды TikTok/Instagram, хэштеги, конкуренты, Google Trends. Telegram/VK — пока через WebSearch |
 | [smm-content-planning](.claude/skills/smm-content-planning/SKILL.md) | `_sop/06_smm_content_planning.md` | Заглушка |
 | [smm-post-production](.claude/skills/smm-post-production/SKILL.md) | `_sop/07_smm_post_production_publishing.md` | Заглушка |
 | [smm-performance-review](.claude/skills/smm-performance-review/SKILL.md) | `_sop/08_smm_performance_review.md` | Заглушка |
@@ -62,19 +62,21 @@
 
 Marketing Orchestrator не создаёт контент и не выполняет работу других агентов — только маршрутизирует задачи без явного адресата и строит цепочки между AI Creator/SMM/Ozonologist (см. «Прямой запрос vs межагентная передача» в `_sop/00_marketing_pipeline.md`).
 
-Четвёртый агент в команде — **Ozonologist** ([.claude/agents/ozonologist.md](.claude/agents/ozonologist.md)) — не Claude Code subagent и не новая реализация: это только контракт для уже существующего, отдельно развёрнутого приложения `F:\Projects\omemo-ozon\ai-team` (см. «Смежные проекты»). У него нет `tools` и нет skill'ов в `.claude/skills/`.
+Четвёртый агент в команде — **Ozonologist** ([.claude/agents/ozonologist.md](.claude/agents/ozonologist.md)) — не Claude Code subagent и не новая реализация: это только контракт для уже существующего, отдельно развёрнутого приложения `C:\Projects\omemo-ozon` (см. «Смежные проекты»). У него нет `tools` и нет skill'ов в `.claude/skills/`.
 
-**С 2026-07-17 есть технический мост** — MCP-сервер `ozonologist-bridge` (отдельный проект `F:\Projects\ozonologist-mcp`, не модифицирует и не дублирует Ozonologist, только вызывает его существующий `/api/agent-chat` по HTTP), зарегистрирован в [.mcp.json](.mcp.json). Инструмент `ask_ozonologist` подключён к `tools` Marketing Orchestrator — теперь он может вызвать Ozonologist программно, но только если приложение `omemo-ozon/ai-team` запущено (`npm run dev`); если нет — по-прежнему Redirect на выполнение человеком.
+**С 2026-07-17 есть технический мост** — MCP-сервер `ozonologist-bridge` (отдельный проект `C:\Projects\ozonologist-mcp`, не модифицирует и не дублирует Ozonologist, только вызывает его существующий `/api/agent-chat` по HTTP), зарегистрирован в [.mcp.json](.mcp.json). Инструмент `ask_ozonologist` подключён к `tools` Marketing Orchestrator — теперь он может вызвать Ozonologist программно, но только если приложение `omemo-ozon` запущено (`npm run dev`); если нет — по-прежнему Redirect на выполнение человеком.
 
 **Также с 2026-07-17** — технические мосты AI Creator к внешним AI-сервисам, все зарегистрированы в [.mcp.json](.mcp.json) и закрывают три шага из таблицы кандидатов в [ai-tool-selector/SKILL.md](.claude/skills/ai-tool-selector/SKILL.md):
 
 | Шаг | MCP-сервер | Инструменты | Нужный ключ |
 |---|---|---|---|
 | Кадры/изображения (дефолт — Nano Banana) | `nanobanana` (официальный `nanobanana-mcp-server`, Google Gemini API) | `mcp__nanobanana__*` | `GEMINI_API_KEY` |
-| Анимация кадров в видео (Kling) | `mcp-kling` (официальный Kling AI Developer API) | `mcp__mcp-kling__*` | `KLING_ACCESS_KEY` + `KLING_SECRET_KEY` |
+| Анимация кадров в видео (Kling) | `kling-mcp` (своя обёртка на официальный Kling API, один ключ; проект `C:\Projects\kling-mcp`) | `mcp__kling-mcp__*` | `KLING_API_KEY` |
 | Озвучка (ElevenLabs) | `elevenlabs` (официальный `elevenlabs-mcp`) | `mcp__elevenlabs__*` | `ELEVENLABS_API_KEY` |
 
 Музыка, монтаж, апскейл, субтитры, а также Midjourney/Flux/DALL-E как альтернативы кадрам — по-прежнему без моста. Все ключи — через локальный `setup-secrets.ps1` (шаблон — [setup-secrets.example.ps1](setup-secrets.example.ps1)) в корне проекта; без соответствующего ключа сервер не запускается. Ни один ключ в `.mcp.json` не хранится — только `${VAR}`-плейсхолдеры.
+
+**Также с 2026-07-17** — мост **SMM** к аналитике трендов: MCP-сервер `apify` ([.mcp.json](.mcp.json), `mcp__apify__*`, требует `APIFY_TOKEN`) с акторами под тренды TikTok/Instagram (хэштеги, звуки, конкуренты) + Google Trends. Питает [smm-trend-research](.claude/skills/smm-trend-research/SKILL.md). Telegram/VK и публикация — пока без моста (см. бизнес-план `OMEMO-AI-tools-business-plan.docx`). Экономическое обоснование всех сервисов — там же.
 
 ## Ключевые правила
 
@@ -105,7 +107,7 @@ Marketing Orchestrator не создаёт контент и не выполня
 | [05_visual_guidelines.md](_context/05_visual_guidelines.md) | Цвета, шрифт, логотип, стилевые принципы для иллюстраций | Генерация/оценка визуального контента |
 | [06_faq.md](_context/06_faq.md) | Черновой FAQ (не официальный, составлен вручную) | Площадки, требующие блока FAQ |
 
-Все файлы `_context/` — черновики, собранные автоматически, с разделом «Missing information» и статусом проверки. Приоритетный источник при расхождениях — `F:\Projects\Omemo-Knowledge\OMEMO Strategic Summary.md` (см. «Смежные проекты»). Перед использованием в публичных материалах — сверка с тимлидом, особенно для медицинских формулировок.
+Все файлы `_context/` — черновики, собранные автоматически, с разделом «Missing information» и статусом проверки. Приоритетный источник при расхождениях — `C:\Projects\Omemo-Knowledge\OMEMO Strategic Summary.md` (см. «Смежные проекты»). Перед использованием в публичных материалах — сверка с тимлидом, особенно для медицинских формулировок.
 
 ## Индекс `_sop/`
 
@@ -138,14 +140,14 @@ Marketing Orchestrator
 
 ## Смежные проекты
 
-`omemo-marketing` — один из нескольких проектов OMEMO в `F:\Projects\`. Не дублировать их внутренности здесь, а ссылаться:
+`omemo-marketing` — один из нескольких проектов OMEMO в `C:\Projects\`. Не дублировать их внутренности здесь, а ссылаться:
 
 | Проект | Что это | Зачем нужен omemo-marketing |
 |---|---|---|
-| `F:\Projects\omemo-content-factory` (зеркало — `Omemo-\omemo-content-factory`) | Реальный редакционный конвейер статей/визуалов (agents/, skills/, content_plan/) | Источник для [[01_topic_selection]]–[[03_visual_production]] |
-| `F:\Projects\omemo-ozon\ai-team` | Реальное приложение Ozonologist (Next.js чат + Telegram-бот, GPT-5.5, Ozon Seller API) | Источник для [[09_ozon_listing_management]]–[[12_ozon_analytics_competitors]]. GitHub: westtonery-gif/omemo-ozon |
-| `F:\Projects\Omemo-Knowledge` | Экспорты переписок по стратегии OMEMO + `OMEMO Strategic Summary.md` (сводка) | Приоритетный источник для `_context/`, если расходится с сайтом |
-| `F:\Projects\Omemo-` | Клон публичного репозитория с активами бренда (лого, лендинг, PDF-сертификаты) | Источник для `_context/05_visual_guidelines.md`, `01_company.md` |
-| `F:\Projects\ozonologist-mcp` | MCP-мост к `/api/agent-chat` приложения Ozonologist (не модифицирует его) | Даёт Marketing Orchestrator реальный программный вызов Ozonologist через `ask_ozonologist`, см. [.mcp.json](.mcp.json) |
+| `C:\Projects\omemo-content-factory` (зеркало — `Omemo-\omemo-content-factory`) | Реальный редакционный конвейер статей/визуалов (agents/, skills/, content_plan/) | Источник для [[01_topic_selection]]–[[03_visual_production]] |
+| `C:\Projects\omemo-ozon` | Реальное приложение Ozonologist (Next.js чат + Telegram-бот, GPT-5.5, Ozon Seller API) | Источник для [[09_ozon_listing_management]]–[[12_ozon_analytics_competitors]]. GitHub: westtonery-gif/omemo-ozon |
+| `C:\Projects\Omemo-Knowledge` | Экспорты переписок по стратегии OMEMO + `OMEMO Strategic Summary.md` (сводка) | Приоритетный источник для `_context/`, если расходится с сайтом |
+| `C:\Projects\Omemo-` | Клон публичного репозитория с активами бренда (лого, лендинг, PDF-сертификаты) | Источник для `_context/05_visual_guidelines.md`, `01_company.md` |
+| `C:\Projects\ozonologist-mcp` | MCP-мост к `/api/agent-chat` приложения Ozonologist (не модифицирует его) | Даёт Marketing Orchestrator реальный программный вызов Ozonologist через `ask_ozonologist`, см. [.mcp.json](.mcp.json) |
 
 При работе над SOP или контекстом — сначала проверить, не решена ли задача уже в одном из этих проектов, а не описывать процесс с нуля.

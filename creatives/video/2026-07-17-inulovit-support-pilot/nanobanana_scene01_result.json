@@ -1,0 +1,72 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "✅ Generated 1 image(s) with 🍌 Gemini 3.1 Flash Image.\n📊 **Model**: NB2 tier\n📏 **Resolution**: 1k\n\n🖼️ Conditioned on 1 input image(s): C:/Users/zorig/AppData/Local/Temp/codex-clipboard-8ea33f1e-1d00-4c77-9921-09be1d249af4.png\n📐 Aspect ratio: 16:9\n\n📁 **Generated Images:**\n  1. `C:\\Projects\\omemo-marketing\\creatives\\video\\2026-07-17-inulovit-support-pilot\\nanobanana\\scene-01-support-arrives.png`\n     📏 1376x768 • 💾 0.6MB\n\n🖼️ **Thumbnail previews shown below** (actual images saved to disk)"
+    },
+    {
+      "type": "image",
+      "data": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCACPAQADASIAAhEBAxEB/8QAHAAAAwADAQEBAAAAAAAAAAAABAUGAgMHAQgA/8QAQBAAAgEDAwEGBAQFAgUCBwAAAQIDAAQRBRIhMQYTQVFhcRQigZEHMkLBFSOhsdEIUjNicuHwFyREgpKiwtLi/8QAGgEAAwEBAQEAAAAAAAAAAAAAAwQFAgEABv/EACkRAAICAgMAAgICAQUBAAAAAAECABEDIQQSMRNBIlEFYXEUMkKBodH/2gAMAwEAAhEDEQA/APnWyt8YwOtM9QOywVVHMjgf...<truncated>",
+      "mimeType": "image/jpeg"
+    }
+  ],
+  "structuredContent": {
+    "mode": "generate",
+    "return_full_image": false,
+    "model_tier": "nb2",
+    "model_name": "Gemini 3.1 Flash Image",
+    "model_id": "gemini-3.1-flash-image-preview",
+    "requested_tier": "nb2",
+    "auto_selected": false,
+    "thinking_level": null,
+    "resolution": "1k",
+    "grounding_enabled": false,
+    "requested": 1,
+    "returned": 1,
+    "negative_prompt_applied": true,
+    "used_input_images": true,
+    "input_image_paths": [
+      "C:/Users/zorig/AppData/Local/Temp/codex-clipboard-8ea33f1e-1d00-4c77-9921-09be1d249af4.png"
+    ],
+    "input_image_count": 1,
+    "aspect_ratio": "16:9",
+    "output_path": "C:/Projects/omemo-marketing/creatives/video/2026-07-17-inulovit-support-pilot/nanobanana/scene-01-support-arrives.png",
+    "source_file_id": null,
+    "edit_instruction": null,
+    "generation_prompt": "Use the provided reference image only as broad visual style guidance: warm 3D animated educational health cartoon, expressive organ characters, soft amber lighting, inner-body world mood. Do not copy the collage layout, do not copy any Russian text, do not render any text at all. \nCinematic 3D animated educational health cartoon, warm amber and soft copper lighting, friendly expressive organ and nutrient characters inside a stylized inner body world, rounded soft shapes, shallow depth of field, ...<truncated>",
+    "output_method": "file_system_with_files_api",
+    "workflow": "workflows.md_generate_sequence",
+    "images": [
+      {
+        "model": "gemini-3.1-flash-image-preview",
+        "model_tier": "nb2",
+        "response_index": 1,
+        "image_index": 1,
+        "resolution": "1k",
+        "aspect_ratio": "16:9",
+        "thinking_level": "high",
+        "media_resolution": "high",
+        "grounding_enabled": false,
+        "mime_type": "image/png",
+        "synthid_watermark": true,
+        "prompt": "Use the provided reference image only as broad visual style guidance: warm 3D animated educational health cartoon, expressive organ characters, soft amber lighting, inner-body world mood. Do not copy the collage layout, do not copy any Russian text, do not render any text at all. \nCinematic 3D animated educational health cartoon, warm amber and soft copper lighting, friendly expressive organ and nutrient characters inside a stylized inner body world, rounded soft shapes, shallow depth of field, ...<truncated>",
+        "enhanced_prompt": "Use the provided reference image only as broad visual style guidance: warm 3D animated educational health cartoon, expressive organ characters, soft amber lighting, inner-body world mood. Do not copy the collage layout, do not copy any Russian text, do not render any text at all. \nCinematic 3D animated educational health cartoon, warm amber and soft copper lighting, friendly expressive organ and nutrient characters inside a stylized inner body world, rounded soft shapes, shallow depth of field, ...<truncated>",
+        "negative_prompt": "text, letters, captions, logos, watermark, product bottle, medicine bottle, pills as medicine, doctor, hospital, syringe, scary medical imagery, blood, disease, before and after, glucose monitor, clinical proof stamp, fake testimonial, sales banner, price, discount, photorealistic gore, flat lay, laptop, desk, notebook, unreadable typography",
+        "full_path": "C:\\Projects\\omemo-marketing\\creatives\\video\\2026-07-17-inulovit-support-pilot\\nanobanana\\scene-01-support-arrives.png",
+        "thumb_path": "C:\\Projects\\omemo-marketing\\creatives\\video\\2026-07-17-inulovit-support-pilot\\nanobanana\\scene-01-support-arrives_thumb.jpeg",
+        "size_bytes": 596046,
+        "width": 1376,
+        "height": 768,
+        "is_stored": true,
+        "output_path_used": true
+      }
+    ],
+    "file_paths": [
+      "C:\\Projects\\omemo-marketing\\creatives\\video\\2026-07-17-inulovit-support-pilot\\nanobanana\\scene-01-support-arrives.png"
+    ],
+    "files_api_ids": [],
+    "parent_relationships": [],
+    "total_size_mb": 0.57
+  },
+  "isError": false
+}

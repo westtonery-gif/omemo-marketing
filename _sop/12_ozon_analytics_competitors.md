@@ -88,12 +88,12 @@ None.
 
 ## References
 
-- `F:\Projects\omemo-ozon\ai-team\PROGRESS.md` — раздел 3 («Что уже сделано») и раздел 7 («Что НЕ доделано»); на 2026-07-16 сам файл не обновлён под последние 6 коммитов (Knowledge Engine, competitor intelligence, новый промпт) — не единственный источник истины, сверяться с кодом.
-- `F:\Projects\omemo-ozon\ai-team\src\integrations\ozon\analytics.ts` — `getSalesSummaryLive`, `getOrdersBySku`, кэш и обработка 429.
-- `F:\Projects\omemo-ozon\ai-team\src\integrations\ozon\store.ts` — единая точка мок/живой режим.
-- `F:\Projects\omemo-ozon\ai-team\knowledge\formulas.yaml`, `metrics.yaml` — детерминированные формулы и привязка метрик к инструментам.
-- `F:\Projects\omemo-ozon\ai-team\knowledge\units\diagnostics\sales-drop.md`, `units\competition\market-position.md` — правила диагностики.
-- `F:\Projects\omemo-ozon\ai-team\src\knowledge\tools.ts` — `search_competitors` (mock), Tool Registry.
+- `C:\Projects\omemo-ozon\PROGRESS.md` — раздел 3 («Что уже сделано») и раздел 7 («Что НЕ доделано»); на 2026-07-16 сам файл не обновлён под последние 6 коммитов (Knowledge Engine, competitor intelligence, новый промпт) — не единственный источник истины, сверяться с кодом.
+- `C:\Projects\omemo-ozon\src\integrations\ozon\analytics.ts` — `getSalesSummaryLive`, `getOrdersBySku`, кэш и обработка 429.
+- `C:\Projects\omemo-ozon\src\integrations\ozon\store.ts` — единая точка мок/живой режим.
+- `C:\Projects\omemo-ozon\knowledge\formulas.yaml`, `metrics.yaml` — детерминированные формулы и привязка метрик к инструментам.
+- `C:\Projects\omemo-ozon\knowledge\units\diagnostics\sales-drop.md`, `units\competition\market-position.md` — правила диагностики.
+- `C:\Projects\omemo-ozon\src\knowledge\tools.ts` — `search_competitors` (mock), Tool Registry.
 - GitHub: https://github.com/westtonery-gif/omemo-ozon (ветка `main`; есть также нерассмотренные feature-ветки `feature/langgraph-test`, `feature/product-context-runtime`).
 
 ---

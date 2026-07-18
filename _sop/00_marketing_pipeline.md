@@ -8,7 +8,7 @@
 
 ## Status
 
-Черновик. Роль и задачи каждого агента зафиксированы владельцем продукта (сообщение в чате, 2026-07-16) как целевая архитектура. Процессы [[01_topic_selection]], [[02_article_production]], [[03_visual_production]] уже опираются на реально работающий конвейер (есть операционная история). Ozonologist ([[09_ozon_listing_management]]–[[12_ozon_analytics_competitors]]) существует как реальное работающее приложение (`F:\Projects\omemo-ozon\ai-team`), но пока только с двумя read-only инструментами (`get_products`, `get_sales_summary`, последний — мок даже в живом режиме); остальное покрыто SOP на уровне намерения, без инструментов. Video production и SMM — целевой дизайн процессов, ещё без операционной истории вообще; это явно отмечено в Status каждого файла.
+Черновик. Роль и задачи каждого агента зафиксированы владельцем продукта (сообщение в чате, 2026-07-16) как целевая архитектура. Процессы [[01_topic_selection]], [[02_article_production]], [[03_visual_production]] уже опираются на реально работающий конвейер (есть операционная история). Ozonologist ([[09_ozon_listing_management]]–[[12_ozon_analytics_competitors]]) существует как реальное работающее приложение (`C:\Projects\omemo-ozon`), но пока только с двумя read-only инструментами (`get_products`, `get_sales_summary`, последний — мок даже в живом режиме); остальное покрыто SOP на уровне намерения, без инструментов. Video production и SMM — целевой дизайн процессов, ещё без операционной истории вообще; это явно отмечено в Status каждого файла.
 
 ---
 
@@ -52,7 +52,7 @@ Marketing Orchestrator
 | Marketing Orchestrator | Маршрутизирует задачи без явного адресата и хендоффы между агентами, следит за статусом, собирает сводку. Не участвует в прямых запросах сотрудника внутри своего агента | [[01_topic_selection]], [[13_orchestrator_task_routing]] |
 | AI Creator | Личное AI-рабочее место по производству любого AI-контента: статьи, изображения, баннеры, иллюстрации, персонажи, видео, мультфильмы, Reels, озвучка, музыка, монтаж, апскейл, субтитры | [[02_article_production]], [[03_visual_production]], [[04_video_production]] |
 | SMM | Личное AI-рабочее место SMM-специалиста: аналитика трендов и конкурентов, планирование, продакшн постов и публикация, аналитика после публикации | [[05_smm_trend_research]], [[06_smm_content_planning]], [[07_smm_post_production_publishing]], [[08_smm_performance_review]] |
-| Ozonologist | Личное AI-рабочее место менеджера Ozon: карточки, SEO, реклама, акции, отзывы, ответы покупателям, аналитика, юнит-экономика, конкуренты. Уже реализован как приложение (`F:\Projects\omemo-ozon\ai-team`, GPT-5.5, веб-чат + Telegram-бот), но пока с двумя read-only инструментами — см. Missing information в каждом SOP | [[09_ozon_listing_management]], [[10_ozon_advertising_promotions]], [[11_ozon_reviews_customer_service]], [[12_ozon_analytics_competitors]] |
+| Ozonologist | Личное AI-рабочее место менеджера Ozon: карточки, SEO, реклама, акции, отзывы, ответы покупателям, аналитика, юнит-экономика, конкуренты. Уже реализован как приложение (`C:\Projects\omemo-ozon`, GPT-5.5, веб-чат + Telegram-бот), но пока с двумя read-only инструментами — см. Missing information в каждом SOP | [[09_ozon_listing_management]], [[10_ozon_advertising_promotions]], [[11_ozon_reviews_customer_service]], [[12_ozon_analytics_competitors]] |
 
 ---
 
@@ -106,6 +106,7 @@ Marketing Orchestrator
 | Контент-план/календарь | `content/<slug>/content_plan.md` | SMM |
 | Готовые посты под канал + лог публикаций | `content/<slug>/post_<канал>.md`, `content/<slug>/publication_log.md` | SMM |
 | Разбор результатов публикаций | `analytics/<slug>/performance_review.md` | SMM |
+| Аналитика/диагностика Ozon (ответ Ozonologist) | `analytics/<slug>/ozon_analysis.md` | Marketing Orchestrator (сохраняет текст, возвращённый `ask_ozonologist`) |
 | Финальный отчёт цепочки | `research/<slug>/orchestrator_report.md` | Marketing Orchestrator |
 | Служебные заметки/пробелы в данных | `review_notes.md` рядом с результатом | любой агент |
 | Гейт качества не пройден | `revision_needed.md` рядом с результатом, вместо готового файла | любой агент |
@@ -141,7 +142,7 @@ Marketing Orchestrator
 - Сообщение владельца продукта об архитектуре агентов Marketing Orchestrator / AI Creator / SMM / Ozonologist (чат, 2026-07-16).
 - Обсуждение прямых запросов vs межагентной передачи задач (чат, 2026-07-16) — см. [[13_orchestrator_task_routing]].
 - Репозиторий `Omemo-`: `omemo-content-factory/AGENTS.md`, `strategy/viral_editorial_engine.md`, `content_plan/*.md`, `skills/make-article/SKILL.md`, `skills/make-visuals/SKILL.md` — источник для [[01_topic_selection]], [[02_article_production]], [[03_visual_production]].
-- `F:\Projects\omemo-ozon\ai-team` — источник для [[09_ozon_listing_management]]–[[12_ozon_analytics_competitors]]; GitHub: https://github.com/westtonery-gif/omemo-ozon. Локальная копия обновлена 2026-07-16 (было 13 коммитов позади origin/main — реальная аналитика, детерминированный Formula Engine, rule-based диагностика воронки, `search_competitors` как tool с mock-данными). PROGRESS.md в репозитории не обновлён под последние 6 коммитов — не единственный источник истины, сверяться с кодом.
+- `C:\Projects\omemo-ozon` — источник для [[09_ozon_listing_management]]–[[12_ozon_analytics_competitors]]; GitHub: https://github.com/westtonery-gif/omemo-ozon. Локальная копия обновлена 2026-07-16 (было 13 коммитов позади origin/main — реальная аналитика, детерминированный Formula Engine, rule-based диагностика воронки, `search_competitors` как tool с mock-данными). PROGRESS.md в репозитории не обновлён под последние 6 коммитов — не единственный источник истины, сверяться с кодом.
 
 ---
 

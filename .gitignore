@@ -4,6 +4,19 @@ setup-secrets.ps1
 # Локальные настройки Claude Code (машинно-специфичный allowlist разрешений)
 .claude/settings.local.json
 
+# Следы других инструментов (локальные, не для репозитория)
+.codex/
+.agents/
+
+# Тяжёлое сгенерированное медиа в creatives/ — держим локально, в git только промты/логи (.md)
+creatives/**/*.mp4
+creatives/**/*.mp3
+creatives/**/*.png
+creatives/**/*.jpeg
+creatives/**/*.jpg
+creatives/**/*.db
+creatives/**/temp_images/
+
 # OS junk
 .DS_Store
 Thumbs.db

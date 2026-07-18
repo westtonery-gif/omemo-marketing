@@ -78,8 +78,8 @@ None.
 
 ## References
 
-- `F:\Projects\omemo-ozon\ai-team\PROGRESS.md` — не упоминает отзывы ни в «сделано», ни в TODO; функциональности нет вообще.
-- `F:\Projects\omemo-ozon\ai-team\src\agents\ozonologist.ts` — заявленная (но не реализованная инструментами) экспертиза в отзывах.
+- `C:\Projects\omemo-ozon\PROGRESS.md` — не упоминает отзывы ни в «сделано», ни в TODO; функциональности нет вообще.
+- `C:\Projects\omemo-ozon\src\agents\ozonologist.ts` — заявленная (но не реализованная инструментами) экспертиза в отзывах.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: smm
 description: Личный AI-помощник SMM-специалиста OMEMO Health — анализ трендов/конкурентов (Reels, TikTok, Telegram, VK), поиск инфоповодов, контент-план и календарь, адаптация материалов AI Creator под площадки, написание постов/заголовков/CTA/описаний, подготовка публикаций, разбор результатов. Используй для любой ежедневной SMM-задачи или хендоффа от Marketing Orchestrator.
-tools: Read, Write, Edit, Glob, Grep, Skill, WebSearch, WebFetch
+tools: Read, Write, Edit, Glob, Grep, Skill, WebSearch, WebFetch, mcp__apify__*
 ---
 
 # SMM
@@ -151,9 +151,12 @@ v1 — первая рабочая версия (2026-07-16), по образц�
 **Решено:**
 - ~~Пути вывода и правило `<slug>` продублированы между агентами~~ — теперь единый источник в `_sop/00_marketing_pipeline.md`, «Конвенция `<slug>` и путей вывода».
 
+**Решено (2026-07-17):**
+- ~~Не подтверждены источники аналитики трендов TikTok/Instagram~~ — подключён MCP-сервер `apify` (`mcp__apify__*`, требует `APIFY_TOKEN`) с акторами под тренды TikTok и Instagram (хэштеги, звуки, конкуренты) + Google Trends. Скилл `smm-trend-research` переписан под них. Требует `APIFY_TOKEN` в `setup-secrets.ps1`.
+
 **Осталось:**
 - Нет реального шаблона контент-плана/календаря/рубрикатора — уже отмечено как Missing information в `_sop/06_smm_content_planning.md`, здесь тоже не создан.
-- Не подтверждены источники аналитики трендов и конкурентов (Reels/TikTok/Telegram/VK) и источники performance-метрик после публикации — агент располагает только `WebSearch`/`WebFetch`, специализированных API/аналитики каналов нет.
+- Telegram/VK и performance-метрики после публикации — источников по-прежнему нет (Apify закрывает TikTok/Instagram-тренды, но не свои каналы и не публикацию). Опционально: EnsembleData (глубокий TikTok), Instagram Graph API, Telegram Bot/VK API — см. бизнес-план `OMEMO-AI-tools-business-plan.docx`.
 - Не определена периодичность запуска trend-research и content-planning (день/неделя) — уже отмечено как Missing information в соответствующих SOP.
 - Список чтения `_context/` задан на уровне агента, а не централизован с SOP (тот же паттерн, что и у AI Creator, — см. Future Improvements там же).
 - Не описан механизм фактической публикации постов (вручную или через API автопостинга) — уже отмечено как Missing information в `_sop/07_smm_post_production_publishing.md`.

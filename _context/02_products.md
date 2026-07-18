@@ -102,7 +102,7 @@
 - https://omemo-health.ru/otzyvy/
 - https://omemo-health.ru/o-proizvodstve/
 - Репозиторий `Omemo-`: `omemo-content-factory/knowledge/product.md`, `knowledge/compliance.md`, `knowledge/offers.md`
-- `F:\Projects\Omemo-Knowledge\OMEMO Strategic Summary.md`
+- `C:\Projects\Omemo-Knowledge\OMEMO Strategic Summary.md`
 
 ---
 

@@ -90,9 +90,9 @@
 - https://omemo-health.ru/
 - https://omemo-health.ru/o-kompanii/
 - https://omemo-health.ru/o-proizvodstve/
-- Репозиторий `Omemo-` (F:/Projects/Omemo-): `assets/docs/sgr-inulovit.pdf`, `assets/docs/dkv.pdf`
+- Репозиторий `Omemo-` (C:/Projects/Omemo-): `assets/docs/sgr-inulovit.pdf`, `assets/docs/dkv.pdf`
 - Репозиторий `Omemo-`: `omemo-content-factory/knowledge/brand.md`
-- `F:\Projects\Omemo-Knowledge\OMEMO Strategic Summary.md`
+- `C:\Projects\Omemo-Knowledge\OMEMO Strategic Summary.md`
 
 ---
 

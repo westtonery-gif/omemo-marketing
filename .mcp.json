@@ -2,31 +2,42 @@
   "mcpServers": {
     "ozonologist-bridge": {
       "command": "node",
-      "args": ["F:/Projects/ozonologist-mcp/dist/index.js"],
+      "args": ["C:/Projects/ozonologist-mcp/dist/index.js"],
       "env": {
         "OZONOLOGIST_URL": "http://localhost:3000/api/agent-chat"
       }
     },
     "elevenlabs": {
-      "command": "C:/Users/79503/.local/bin/elevenlabs-mcp.exe",
+      "command": "C:/Users/zorig/.local/bin/elevenlabs-mcp.exe",
       "args": [],
       "env": {
         "ELEVENLABS_API_KEY": "${ELEVENLABS_API_KEY}"
       }
     },
     "nanobanana": {
-      "command": "C:/Users/79503/.local/bin/nanobanana-mcp-server.exe",
+      "command": "C:/Users/zorig/.local/bin/nanobanana-mcp-server.exe",
       "args": [],
       "env": {
         "GEMINI_API_KEY": "${GEMINI_API_KEY}"
       }
     },
-    "mcp-kling": {
-      "command": "npx",
-      "args": ["-y", "mcp-kling@latest"],
+    "kling-mcp": {
+      "command": "node",
+      "args": ["C:/Projects/kling-mcp/dist/index.js"],
       "env": {
-        "KLING_ACCESS_KEY": "${KLING_ACCESS_KEY}",
-        "KLING_SECRET_KEY": "${KLING_SECRET_KEY}"
+        "KLING_API_KEY": "${KLING_API_KEY}"
+      }
+    },
+    "apify": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server",
+        "--actors",
+        "clockworks/tiktok-trends-scraper,clockworks/tiktok-hashtag-scraper,clockworks/tiktok-scraper,apify/instagram-hashtag-scraper,apify/instagram-scraper,apify/google-trends-scraper"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${APIFY_TOKEN}"
       }
     }
   }

@@ -133,7 +133,7 @@
 - Репозиторий `Omemo-`: `omemo-content-factory/knowledge/compliance.md`, `omemo-content-factory/visuals/visual-compliance.md`
 - https://omemo-health.ru/podrobnee-o-produkte/
 - https://omemo-health.ru/o-kompanii/
-- `F:\Projects\Omemo-Knowledge\OMEMO Strategic Summary.md`
+- `C:\Projects\Omemo-Knowledge\OMEMO Strategic Summary.md`
 
 ---
 

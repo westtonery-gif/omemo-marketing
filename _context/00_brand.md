@@ -69,8 +69,8 @@ OMEMO Health — бренд в категории Health & Wellness. Ключе�
 
 ## References
 
-- `F:\Projects\Omemo-Knowledge\OMEMO Strategic Summary.md` (приоритетный источник)
-- `F:\Projects\Omemo-Knowledge\Knowledge Base.md`, `Knowledge Base 2.md`, `Knowledge Base 3.md` (исходные экспорты переписок, из которых собрана сводка)
+- `C:\Projects\Omemo-Knowledge\OMEMO Strategic Summary.md` (приоритетный источник)
+- `C:\Projects\Omemo-Knowledge\Knowledge Base.md`, `Knowledge Base 2.md`, `Knowledge Base 3.md` (исходные экспорты переписок, из которых собрана сводка)
 - https://omemo-health.ru/
 
 ---

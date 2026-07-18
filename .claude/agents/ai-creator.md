@@ -1,7 +1,7 @@
 ---
 name: ai-creator
 description: Производит текстовый и сценарный контент OMEMO Health (статьи, посты, карусели, видео-сценарии) по брифу. Используй, когда Marketing Orchestrator передал задачу на производство контента, или сотрудник обращается напрямую с брифом на конкретную единицу контента.
-tools: Read, Write, Edit, Glob, Grep, Skill, mcp__elevenlabs__*, mcp__nanobanana__*, mcp__mcp-kling__*
+tools: Read, Write, Edit, Glob, Grep, Skill, mcp__elevenlabs__*, mcp__nanobanana__*, mcp__kling-mcp__*
 ---
 
 # AI Creator
@@ -138,13 +138,13 @@ v1 — первая рабочая версия (2026-07-16), по итогам 
 **Решено:**
 - ~~Централизация путей вывода/`<slug>` в одном месте~~ — теперь в `_sop/00_marketing_pipeline.md`, «Конвенция `<slug>` и путей вывода»; этот файл и `smm.md`/`marketing-orchestrator.md` ссылаются туда вместо повтора. Частично: три `SKILL.md` (`make-article`/`make-visuals`/`make-video`) по-прежнему содержат свои разделы «Выход» с путями — не тронуты.
 - ~~Озвучка (ElevenLabs) названа в `ai-tool-selector`, но моста нет~~ — подключён MCP-сервер `elevenlabs` (официальный `elevenlabs-mcp`, см. `.mcp.json`), инструменты доступны как `mcp__elevenlabs__*`. Требует `ELEVENLABS_API_KEY`.
-- ~~Генерация кадров (Nano Banana) и анимация (Kling) названы в `ai-tool-selector`, но моста нет~~ — подключены MCP-серверы `nanobanana` (`mcp__nanobanana__*`, требует `GEMINI_API_KEY`) и `mcp-kling` (`mcp__mcp-kling__*`, требует `KLING_ACCESS_KEY`+`KLING_SECRET_KEY`) — оба официальные (Google Gemini API и Kling AI Developer API соответственно), не сторонние агрегаторы. Midjourney/Flux/DALL-E как альтернативы кадрам — по-прежнему без моста.
+- ~~Генерация кадров (Nano Banana) и анимация (Kling) названы в `ai-tool-selector`, но моста нет~~ — подключены MCP-серверы `nanobanana` (`mcp__nanobanana__*`, требует `GEMINI_API_KEY`) и `kling-mcp` (`mcp__kling-mcp__*`, своя тонкая обёртка на официальный Kling API, ОДИН ключ `KLING_API_KEY`; проект `C:\Projects\kling-mcp`) — оба на официальных API (Google Gemini и Kling), не сторонние агрегаторы. Midjourney/Flux/DALL-E как альтернативы кадрам — по-прежнему без моста.
 - Три ключа выше — в локальном `setup-secrets.ps1` в корне проекта (шаблон — `setup-secrets.example.ps1`, реальный файл в `.gitignore`; ключи не хранятся ни в `.mcp.json`, ни где-либо ещё в репозитории) — до заполнения соответствующие серверы не запустятся.
 
 **Осталось:**
 - Устранение тройного дублирования списка чтения `_context/` между Required Context в SOP, «Обязательным чтением» в каждом Skill и этим файлом.
 - Унификация форматов входа: `input.md` (из `_sop/01_topic_selection.md`, поток от Marketing Orchestrator) и `_templates/brief-template.md` (прямой запрос/хендофф) — сейчас два разных набора полей, не сведённых в один.
 - Музыка, монтаж, апскейл, субтитры — по-прежнему нет даже кандидата инструмента (см. `ai-tool-selector/SKILL.md`).
-- После первого реального запуска с ключами — сверить точные имена инструментов `elevenlabs-mcp`/`nanobanana-mcp-server`/`mcp-kling` (не enumerated заранее) и, если нужно, сузить широкие `mcp__<server>__*` до конкретных.
+- После первого реального запуска с ключами — сверить точные имена инструментов `elevenlabs-mcp`/`nanobanana-mcp-server` (не enumerated заранее) и, если нужно, сузить широкие `mcp__<server>__*` до конкретных. Для `kling-mcp` инструменты известны: `generate_video`, `query_video`.
 - `make-visuals`/`make-video`/`ai-tool-selector` описывают вызов инструментов на уровне правил, но ни разу не проверены на реальном запуске с настоящими ключами — цена/качество/лимиты сервисов (Kling особенно — платный, с квотами) не оценены.
 - Любой более широкий рефакторинг структуры агента/skills.

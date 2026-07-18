@@ -23,7 +23,12 @@ setx ELEVENLABS_API_KEY "ВСТАВЬ_КЛЮЧ_СЮДА"
 # Ключ: Google AI Studio -> makersuite.google.com/app/apikey
 setx GEMINI_API_KEY "ВСТАВЬ_КЛЮЧ_СЮДА"
 
-# Kling AI (анимация кадров в видео) — .mcp.json -> mcpServers.mcp-kling
-# Ключи (два): app.klingai.com/global/dev/api-key -> "+ Create a new API Key"
-setx KLING_ACCESS_KEY "ВСТАВЬ_КЛЮЧ_СЮДА"
-setx KLING_SECRET_KEY "ВСТАВЬ_КЛЮЧ_СЮДА"
+# Kling AI (анимация кадров в видео) — .mcp.json -> mcpServers.kling-mcp
+# ОДИН ключ (новый формат API Key): app.klingai.com/global/dev/api-key -> "+ New API Key".
+# Используется напрямую как Bearer (обёртка kling-mcp, не legacy AK/SK пара).
+setx KLING_API_KEY "ВСТАВЬ_КЛЮЧ_СЮДА"
+
+# Apify (тренды TikTok/Instagram для SMM) — .mcp.json -> mcpServers.apify
+# ОДИН токен: console.apify.com -> Settings -> Integrations -> Personal API token.
+# ВАЖНО: ключ вписывать ТОЛЬКО сюда (этот файл в .gitignore), а НЕ в .mcp.json.
+setx APIFY_TOKEN "ВСТАВЬ_КЛЮЧ_СЮДА"
